@@ -1,0 +1,147 @@
+body {
+  font-family: "Vazir", Tahoma, Arial, sans-serif;
+  direction: rtl;
+  background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  text-align: center;
+  background: linear-gradient(90deg, #c2185b, #7b1fa2);
+  color: white;
+  padding: 30px 10px;
+  border-bottom: 5px solid #e1bee7;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+}
+
+header a img {
+  transition: transform 0.3s ease;
+}
+
+header a img:hover {
+  transform: scale(1.2);
+}
+
+p a {
+  color: #6a1b9a;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+.profile-pic {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 5px solid white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  margin: 20px auto;
+  display: block;
+}
+
+section {
+  background-color: rgba(255, 255, 255, 0.9);
+  margin: 30px auto;
+  max-width: 800px;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: #7b1fa2;
+  border-right: 5px solid #c2185b;
+  padding-right: 10px;
+  margin-bottom: 15px;
+}
+
+ul {
+  list-style-type: "⭐ ";
+  padding-right: 20px;
+  line-height: 1.8;
+}
+
+footer {
+  background: #7b1fa2;
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+  margin-top: 40px;
+  font-size: 0.9rem;
+}
+
+a[href$=".html"] {
+  display: inline-block;
+  margin: 20px auto;
+  text-decoration: none;
+  color: #7b1fa2;
+  font-weight: bold;
+  background: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+a[href$=".html"]:hover {
+  background: #7b1fa2;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .profile-pic {
+    width: 120px;
+    height: 120px;
+  }
+
+  section {
+    padding: 15px;
+  }
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.social-item img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.social-item:hover {
+  transform: scale(1.1);
+}
+
+.social-item span {
+  font-size: 1rem;
+}
