@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="Resume.css" />
+    <title>ارسال درخواست پروژه</title>
+    <style>
+      body {
+        background: rgba(181, 17, 132, 0.1);
+      }
+
+      .form-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 25px;
+        background-color: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        font-family: "Vazir", Tahoma, Arial, sans-serif;
+      }
+
+      .form-container h2 {
+        text-align: center;
+        color: #7b1fa2;
+        margin-bottom: 20px;
+      }
+
+      .form-container label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #4a148c;
+      }
+
+      .form-container input,
+      .form-container textarea,
+      .form-container select {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border: 2px solid #c2185b;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: "Vazir", Tahoma, Arial, sans-serif;
+        color: #333;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-container input:focus,
+      .form-container textarea:focus,
+      .form-container select:focus {
+        border-color: #7b1fa2;
+        outline: none;
+      }
+
+      .form-container button {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(90deg, #c2185b, #7b1fa2);
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .form-container button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      #responseMessage {
+        text-align: center;
+        margin-top: 15px;
+        font-weight: bold;
+        color: #d50000;
+      }
+
+      a {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #7b1fa2;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>ارسال درخواست پروژه</h2>
+      <form id="projectForm">
+        <label for="name">نام شما</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="هانا حاتمی"
+          required
+        />
+
+        <label for="email">ایمیل</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="example@gmail.com"
+          required
+        />
+
+        <label for="project_title">عنوان پروژه</label>
+        <input
+          type="text"
+          id="project_title"
+          name="project_title"
+          placeholder="وب‌سایت شخصی"
+          required
+        />
+
+        <label for="description">توضیحات کوتاه پروژه</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          placeholder="توضیح کوتاه پروژه..."
+          required
+        ></textarea>
+
+        <label for="experience_level">سطح تجربه</label>
+        <select id="experience_level" name="experience_level">
+          <option value="مبتدی">مبتدی</option>
+          <option value="متوسط">متوسط</option>
+          <option value="حرفه‌ای">حرفه‌ای</option>
+        </select>
+
+        <button type="submit">ارسال درخواست</button>
+      </form>
+
+      <div id="responseMessage"></div>
+      <a href="Resume.html">بازگشت به رزومه</a>
+    </div>
+
+    <script src="request.js"></script>
+  </body>
+</html>
