@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پنل مدیریت درخواست‌ها</title>
+    <link rel="stylesheet" href="Resume.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Vazir", Tahoma, Arial, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* بخش لاگین */
+      .login-container {
+        max-width: 400px;
+        margin: 100px auto;
+        padding: 40px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        text-align: center;
+      }
+
+      .login-container h2 {
+        color: #7b1fa2;
+        margin-bottom: 30px;
+      }
+
+      .login-container input {
+        width: 100%;
+        padding: 12px 15px;
+        margin: 10px 0;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+
+      .login-container input:focus {
+        border-color: #7b1fa2;
+        outline: none;
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(90deg, #c2185b, #7b1fa2);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: transform 0.2s;
+      }
+
+      .login-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      /* بخش مدیریت */
+      .admin-panel {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e0e0e0;
+      }
+
+      .header h1 {
+        color: #7b1fa2;
+        margin: 0;
+      }
+
+      .logout-btn {
+        background: #f44336;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .logout-btn:hover {
+        background: #d32f2f;
+      }
+
+      /* جدول درخواست‌ها */
+      .requests-table {
+        width: 100%;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+      }
+
+      .requests-table table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .requests-table th {
+        background: linear-gradient(90deg, #7b1fa2, #512da8);
+        color: white;
+        padding: 15px;
+        text-align: right;
+        font-weight: bold;
+      }
+
+      .requests-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .requests-table tr:hover {
+        background: #f9f9f9;
+      }
+
+      .status {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .status-pending {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .status-reviewed {
+        background: #d1ecf1;
+        color: #0c5460;
+      }
+
+      .status-completed {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .action-btn {
+        padding: 6px 12px;
+        margin: 0 3px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .delete-btn {
+        background: #f44336;
+        color: white;
+      }
+
+      .view-btn {
+        background: #2196f3;
+        color: white;
+      }
+
+      .update-btn {
+        background: #4caf50;
+        color: white;
+      }
+
+      /* آمار */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-card h3 {
+        color: #7b1fa2;
+        margin: 0 0 10px 0;
+      }
+
+      .stat-card .count {
+        font-size: 36px;
+        font-weight: bold;
+        color: #c2185b;
+      }
+
+      /* پیام‌ها */
+      .message {
+        padding: 15px;
+        border-radius: 10px;
+        margin: 15px 0;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      /* مودال مشاهده جزئیات */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background: white;
+        width: 90%;
+        max-width: 600px;
+        border-radius: 20px;
+        padding: 30px;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #eee;
+      }
+
+      .close-modal {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: #999;
+      }
+
+      .close-modal:hover {
+        color: #333;
+      }
+
+      .request-details p {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .request-details strong {
+        color: #7b1fa2;
+        display: inline-block;
+        width: 120px;
+      }
+
+      /* ریسپانسیو */
+      @media (max-width: 768px) {
+        .requests-table {
+          overflow-x: auto;
+          display: block;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .header {
+          flex-direction: column;
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <!-- در admin.html بعد از <body> و قبل از <div class="container"> اضافه کنید: -->
+  <!-- Include navigation -->
+  <div id="navbar-container"></div>
+
+  <script>
+    // بارگیری ناوبری
+    fetch("navigation.html")
+      .then((response) => response.text())
+      .then((data) => {
+        document.getElementById("navbar-container").innerHTML = data;
+
+        // مخفی کردن لینک ادمین در صفحه ادمین
+        const adminLink = document.querySelector(".admin-link");
+        if (adminLink) {
+          adminLink.style.display = "none";
+        }
+      });
+  </script>
+  <body>
+    <div class="container">
+      <!-- بخش لاگین -->
+      <div id="loginSection" class="login-container">
+        <h2>ورود به پنل مدیریت</h2>
+        <div id="loginMessage" class="message" style="display: none"></div>
+
+        <input
+          type="text"
+          id="username"
+          placeholder="نام کاربری"
+          value="admin"
+        />
+        <input
+          type="password"
+          id="password"
+          placeholder="رمز عبور"
+          value="admin123"
+        />
+
+        <button class="login-btn" onclick="login()">ورود به پنل</button>
+
+        <!-- <p style="margin-top: 20px; color: #666; font-size: 14px">
+          نام کاربری: admin | رمز عبور: admin123
+        </p> -->
+      </div>
+
+      <!-- بخش مدیریت -->
+      <div id="adminSection" class="admin-panel">
+        <div class="header">
+          <h1>📋 مدیریت درخواست‌های پروژه</h1>
+          <button class="logout-btn" onclick="logout()">خروج</button>
+        </div>
+
+        <!-- آمار -->
+        <div class="stats">
+          <div class="stat-card">
+            <h3>تعداد کل درخواست‌ها</h3>
+            <div class="count" id="totalRequests">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>درخواست‌های در انتظار</h3>
+            <div class="count" id="pendingRequests">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>درخواست‌های بررسی شده</h3>
+            <div class="count" id="reviewedRequests">0</div>
+          </div>
+        </div>
+
+        <!-- پیام‌ها -->
+        <div id="adminMessage" class="message" style="display: none"></div>
+
+        <!-- جدول درخواست‌ها -->
+        <div class="requests-table">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>نام</th>
+                <th>ایمیل</th>
+                <th>عنوان پروژه</th>
+                <th>سطح تجربه</th>
+                <th>تاریخ ثبت</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="requestsTableBody">
+              <!-- درخواست‌ها اینجا نمایش داده می‌شوند -->
+            </tbody>
+          </table>
+        </div>
+
+        <div style="text-align: center; color: #666; margin-top: 30px">
+          <p>
+            پنل مدیریت رزومه آنلاین | تعداد رکوردها:
+            <span id="recordCount">0</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- مودال مشاهده جزئیات -->
+    <div id="detailsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>جزئیات درخواست</h2>
+          <button class="close-modal" onclick="closeModal()">×</button>
+        </div>
+        <div id="requestDetails" class="request-details">
+          <!-- جزئیات اینجا نمایش داده می‌شود -->
+        </div>
+      </div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
