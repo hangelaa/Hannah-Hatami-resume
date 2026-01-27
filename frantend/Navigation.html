@@ -1,4 +1,3 @@
-<!-- navigation-simple.html -->
 <nav class="simple-nav">
   <div class="nav-container">
     <div class="nav-brand">
@@ -35,7 +34,6 @@
 </nav>
 
 <style>
-  /* استایل ناوبری ساده */
   .simple-nav {
     background: linear-gradient(90deg, #7b1fa2, #512da8);
     color: white;
@@ -160,15 +158,12 @@
 </style>
 
 <script>
-  // تابع برای toggle منوی موبایل
   function toggleSimpleNav() {
     const navLinks = document.querySelector(".nav-links");
     navLinks.classList.toggle("show");
   }
 
-  // تنظیمات اولیه
   document.addEventListener("DOMContentLoaded", function () {
-    // نشان دادن صفحه فعال
     const currentPage = window.location.pathname.split("/").pop();
     const navLinks = document.querySelectorAll(".nav-link");
 
@@ -179,7 +174,6 @@
       }
     });
 
-    // مخفی کردن لینک ادمین در صفحه ادمین
     if (currentPage === "admin.html") {
       const adminLink = document.querySelector(".admin-link");
       if (adminLink) {
@@ -187,7 +181,6 @@
       }
     }
 
-    // بستن منو با کلیک بیرون در موبایل
     document.addEventListener("click", function (event) {
       const navLinks = document.querySelector(".nav-links");
       const navToggle = document.querySelector(".nav-toggle");
@@ -202,7 +195,6 @@
       }
     });
 
-    // بستن منو با کلیک روی لینک‌ها در موبایل
     navLinks.forEach((link) => {
       link.addEventListener("click", function () {
         if (window.innerWidth <= 768) {

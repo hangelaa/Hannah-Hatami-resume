@@ -1,10 +1,8 @@
-// admin.js - نسخه اصلاح شده
 const API_BASE = "http://localhost:8000";
 const ADMIN_PASSWORD = "admin123";
 
 let currentRequests = [];
 
-// نمایش پیام
 function showMessage(elementId, message, type = "success") {
   const element = document.getElementById(elementId);
   element.textContent = message;
@@ -16,7 +14,6 @@ function showMessage(elementId, message, type = "success") {
   }, 5000);
 }
 
-// لاگین
 async function login() {
   const username = document.getElementById("username").value;
   const password = document.getElementById("password").value;
@@ -26,15 +23,12 @@ async function login() {
     return;
   }
 
-  // لاگین موفق
   document.getElementById("loginSection").style.display = "none";
   document.getElementById("adminSection").style.display = "block";
 
-  // بارگیری درخواست‌ها
   await loadRequests();
 }
 
-// خروج
 function logout() {
   document.getElementById("loginSection").style.display = "block";
   document.getElementById("adminSection").style.display = "none";
@@ -42,7 +36,6 @@ function logout() {
   showMessage("loginMessage", "✅ با موفقیت خارج شدید", "success");
 }
 
-// بارگیری درخواست‌ها
 async function loadRequests() {
   try {
     showMessage("adminMessage", "🔄 در حال بارگیری درخواست‌ها...", "success");
@@ -75,7 +68,6 @@ async function loadRequests() {
   }
 }
 
-// رندر درخواست‌ها در جدول
 function renderRequests() {
   const tableBody = document.getElementById("requestsTableBody");
   const recordCount = document.getElementById("recordCount");
@@ -132,7 +124,6 @@ function renderRequests() {
   recordCount.textContent = currentRequests.length;
 }
 
-// آپدیت آمار
 function updateStats() {
   const total = currentRequests.length;
   const pending = currentRequests.filter(
@@ -147,7 +138,6 @@ function updateStats() {
   document.getElementById("reviewedRequests").textContent = reviewed;
 }
 
-// مشاهده جزئیات
 async function viewDetails(requestId) {
   requestId = String(requestId);
   const request = currentRequests.find((r) => String(r.id) === requestId);
@@ -183,12 +173,10 @@ async function viewDetails(requestId) {
   document.getElementById("detailsModal").style.display = "flex";
 }
 
-// بستن مودال
 function closeModal() {
   document.getElementById("detailsModal").style.display = "none";
 }
 
-// حذف درخواست
 async function deleteRequest(requestId) {
   requestId = String(requestId);
 
@@ -219,7 +207,7 @@ async function deleteRequest(requestId) {
 
     if (response.ok && result.status === "success") {
       showMessage("adminMessage", `✅ ${result.message}`, "success");
-      await loadRequests(); // بارگیری مجدد
+      await loadRequests();
     } else {
       throw new Error(result.message || "خطا در حذف درخواست");
     }
@@ -229,7 +217,6 @@ async function deleteRequest(requestId) {
   }
 }
 
-// آپدیت وضعیت
 async function updateStatus(requestId) {
   requestId = String(requestId);
   const request = currentRequests.find((r) => String(r.id) === requestId);
@@ -259,7 +246,6 @@ async function updateStatus(requestId) {
 
   if (!newStatus) return;
 
-  // بررسی معتبر بودن وضعیت
   if (!["pending", "reviewed", "completed"].includes(newStatus.toLowerCase())) {
     showMessage("adminMessage", "❌ وضعیت نامعتبر است", "error");
     return;
@@ -330,9 +316,7 @@ function getStatusText(status) {
   return statusMap[status] || status || "⏳ در انتظار";
 }
 
-// بارگیری اولیه
 document.addEventListener("DOMContentLoaded", () => {
-  // کلیک بیرون از مودال برای بستن
   window.onclick = function (event) {
     const modal = document.getElementById("detailsModal");
     if (event.target === modal) {
@@ -340,14 +324,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // کلید ESC برای بستن مودال
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       closeModal();
     }
   });
 
-  // تایپ در فیلد پسورد با Enter
   document
     .getElementById("password")
     .addEventListener("keypress", function (event) {

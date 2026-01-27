@@ -10,7 +10,6 @@ document.getElementById("projectForm").addEventListener("submit", async (e) => {
   };
 
   try {
-    // در Request.js خط ۱۰ رو عوض کنید:
     const response = await fetch("http://localhost:8000/request-project", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

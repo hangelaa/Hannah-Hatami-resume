@@ -32,12 +32,10 @@
       }
     </style>
   </head>
-  <!-- در Resume2.html بعد از <body> اضافه کنید: -->
-  <!-- Include navigation -->
+
   <div id="navbar-container"></div>
 
   <script>
-    // بارگیری ناوبری
     fetch("navigation.html")
       .then((response) => response.text())
       .then((data) => {
@@ -45,7 +43,6 @@
       });
   </script>
 
-  <!-- و لینک "صفحه قبل" رو حذف یا مخفی کنید -->
   <a href="Resume.html" style="display: none">صفحه قبل</a>
   <body>
     <a href="Resume.html">صفحه قبل</a>

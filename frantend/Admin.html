@@ -24,7 +24,7 @@
         margin: 0 auto;
       }
 
-      /* بخش لاگین */
+      
       .login-container {
         max-width: 400px;
         margin: 100px auto;
@@ -73,7 +73,7 @@
         transform: translateY(-2px);
       }
 
-      /* بخش مدیریت */
+     
       .admin-panel {
         display: none;
         animation: fadeIn 0.5s ease;
@@ -118,7 +118,7 @@
         background: #d32f2f;
       }
 
-      /* جدول درخواست‌ها */
+     
       .requests-table {
         width: 100%;
         background: white;
@@ -198,7 +198,7 @@
         color: white;
       }
 
-      /* آمار */
+      
       .stats {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -225,7 +225,7 @@
         color: #c2185b;
       }
 
-      /* پیام‌ها */
+      
       .message {
         padding: 15px;
         border-radius: 10px;
@@ -246,7 +246,7 @@
         border: 1px solid #f5c6cb;
       }
 
-      /* مودال مشاهده جزئیات */
+      /* مدل مشاهده جزئیات */
       .modal {
         display: none;
         position: fixed;
@@ -303,7 +303,7 @@
         width: 120px;
       }
 
-      /* ریسپانسیو */
+     
       @media (max-width: 768px) {
         .requests-table {
           overflow-x: auto;
@@ -321,18 +321,17 @@
       }
     </style>
   </head>
-  <!-- در admin.html بعد از <body> و قبل از <div class="container"> اضافه کنید: -->
-  <!-- Include navigation -->
+
   <div id="navbar-container"></div>
 
   <script>
-    // بارگیری ناوبری
+  
     fetch("navigation.html")
       .then((response) => response.text())
       .then((data) => {
         document.getElementById("navbar-container").innerHTML = data;
 
-        // مخفی کردن لینک ادمین در صفحه ادمین
+    
         const adminLink = document.querySelector(".admin-link");
         if (adminLink) {
           adminLink.style.display = "none";
@@ -341,7 +340,7 @@
   </script>
   <body>
     <div class="container">
-      <!-- بخش لاگین -->
+     
       <div id="loginSection" class="login-container">
         <h2>ورود به پنل مدیریت</h2>
         <div id="loginMessage" class="message" style="display: none"></div>
@@ -366,14 +365,14 @@
         </p> -->
       </div>
 
-      <!-- بخش مدیریت -->
+      
       <div id="adminSection" class="admin-panel">
         <div class="header">
           <h1>📋 مدیریت درخواست‌های پروژه</h1>
           <button class="logout-btn" onclick="logout()">خروج</button>
         </div>
 
-        <!-- آمار -->
+        
         <div class="stats">
           <div class="stat-card">
             <h3>تعداد کل درخواست‌ها</h3>
@@ -389,10 +388,10 @@
           </div>
         </div>
 
-        <!-- پیام‌ها -->
+       
         <div id="adminMessage" class="message" style="display: none"></div>
 
-        <!-- جدول درخواست‌ها -->
+        
         <div class="requests-table">
           <table>
             <thead>
@@ -408,7 +407,7 @@
               </tr>
             </thead>
             <tbody id="requestsTableBody">
-              <!-- درخواست‌ها اینجا نمایش داده می‌شوند -->
+              
             </tbody>
           </table>
         </div>
@@ -422,7 +421,7 @@
       </div>
     </div>
 
-    <!-- مودال مشاهده جزئیات -->
+    <!-- مدل مشاهده جزئیات -->
     <div id="detailsModal" class="modal">
       <div class="modal-content">
         <div class="modal-header">
@@ -430,7 +429,7 @@
           <button class="close-modal" onclick="closeModal()">×</button>
         </div>
         <div id="requestDetails" class="request-details">
-          <!-- جزئیات اینجا نمایش داده می‌شود -->
+         
         </div>
       </div>
     </div>

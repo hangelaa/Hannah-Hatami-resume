@@ -145,7 +145,7 @@ a[href$=".html"]:hover {
 .social-item span {
   font-size: 1rem;
 }
-/* داخل Resume.css یا داخل <style> فرم */
+
 .form-container input,
 .form-container select,
 .form-container textarea {
@@ -155,7 +155,7 @@ a[href$=".html"]:hover {
   border: 2px solid #c2185b;
   border-radius: 10px;
   font-size: 1rem;
-  font-family: "Vazir", Tahoma, Arial, sans-serif; /* فونت یکسان با رزومه */
+  font-family: "Vazir", Tahoma, Arial, sans-serif;
   color: #333;
 }
 

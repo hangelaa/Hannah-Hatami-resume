@@ -1,4 +1,4 @@
-# app/main.py - نسخه بدون SQLAlchemy
+
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr
@@ -21,7 +21,7 @@ class SimpleDB:
     def __init__(self):
         self.requests: List[Dict] = []
         self.online_users = 0
-        # اضافه کردن یک درخواست نمونه
+        # add a test request
         self.add_request({
             "name": "نمونه",
             "email": "sample@test.com",
@@ -88,10 +88,10 @@ app = FastAPI(
     version="2.0.0"
 )
 
-# CORS Middleware - مهم!
+# CORS Middleware 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # اجازه به همه (برای تست)
+    allow_origins=["*"],  # 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -154,7 +154,7 @@ async def websocket_endpoint(websocket: WebSocket):
     await manager.connect(websocket)
     try:
         while True:
-            # فقط اتصال رو نگه دار
+
             data = await websocket.receive_text()
             if data == "ping":
                 await websocket.send_json({"type": "pong", "count": db.online_users})
@@ -172,7 +172,7 @@ def health_check():
 # ==================== Admin Status Update ====================
 @app.put("/admin/requests/{request_id}/status")
 def update_request_status(
-    request_id: str,  # توجه: string نه int
+    request_id: str,  # string
     status: str,
     password: str = ""
 ):
@@ -181,7 +181,7 @@ def update_request_status(
     
     # جستجوی درخواست
     for i, request in enumerate(db.requests):
-        if str(request["id"]) == str(request_id):  # مقایسه به صورت string
+        if str(request["id"]) == str(request_id):  # string
             db.requests[i]["status"] = status
             print(f"✅ وضعیت درخواست {request_id} به {status} تغییر کرد")
             
@@ -196,7 +196,7 @@ def update_request_status(
 # ==================== Delete Endpoint ====================
 @app.delete("/admin/requests/{request_id}")
 def delete_request(
-    request_id: str,  # توجه: string نه int
+    request_id: str,  # string
     password: str = ""
 ):
     if password != "admin123":

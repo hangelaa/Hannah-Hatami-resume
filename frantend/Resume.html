@@ -49,12 +49,10 @@
         <img class="profile-pic" src="mypic.jpg" alt="myPic" />
       </div>
     </header>
-    <!-- در Resume.html بعد از <body> و قبل از <header> اضافه کنید: -->
-    <!-- Include navigation -->
+
     <div id="navbar-container"></div>
 
     <script>
-      // بارگیری ناوبری
       fetch("navigation.html")
         .then((response) => response.text())
         .then((data) => {
@@ -62,7 +60,7 @@
         })
         .catch((error) => {
           console.error("Error loading navigation:", error);
-          // Fallback: نمایش منوی ساده
+
           document.getElementById("navbar-container").innerHTML = `
                 <div style="background: #7b1fa2; padding: 15px; text-align: center;">
                     <a href="Resume.html" style="color: white; margin: 0 10px;">🏠 صفحه اصلی</a>
@@ -150,7 +148,7 @@
         </ul>
       </section>
     </section>
-    <!-- در Resume.html قبل از بستن </body> این رو اضافه کنید -->
+
     <div id="online-users"><span id="online-count">0</span> کاربر آنلاین</div>
 
     <script>
@@ -159,12 +157,11 @@
         const onlineCountElement = document.getElementById("online-count");
         const onlineUsersDiv = document.getElementById("online-users");
 
-        // آدرس WebSocket - مطمئن شید با backend هماهنگه
         const ws = new WebSocket("ws://localhost:8000/ws");
 
         ws.onopen = function () {
           console.log("✅ WebSocket connected to backend");
-          onlineUsersDiv.style.backgroundColor = "rgba(76, 175, 80, 0.9)"; // سبز
+          onlineUsersDiv.style.backgroundColor = "rgba(76, 175, 80, 0.9)";
         };
 
         ws.onmessage = function (event) {
@@ -190,7 +187,7 @@
           onlineUsersDiv.style.backgroundColor = "rgba(158, 158, 158, 0.9)"; // خاکستری
         };
 
-        // تست API سلامت
+        // تست API
         fetch("http://localhost:8000/")
           .then((response) => response.json())
           .then((data) => console.log("Backend status:", data))
@@ -216,7 +213,7 @@
   >
     صفحه بعد
   </a>
-  <!-- در Resume.css یا Resume.html این استایل رو اضافه کنید -->
+
   <style>
     #online-users {
       position: fixed;
